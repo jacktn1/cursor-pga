@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Yorkshire PGA — The professional golf association of Yorkshire, England." />
+  <title>Yorkshire PGA</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,600&family=Inter:wght@300;400&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+
+  <style>
+    /* ─── Design System ─────────────────────────────────────────────────── */
+    :root {
+      /* Colours */
+      --color-night:    #0A1628;
+      --color-green:    #1B4D2E;
+      --color-gold:     #C4A35A;
+      --color-sky-top:  #D6E8F5;
+      --color-sky-mid:  #F0F7FF;
+      --color-sky-base: #F8FAFC;
+      --color-pastel:   #EAF3F7;
+      --color-white:    #FFFFFF;
+
+      /* Typography */
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body:    'Inter', sans-serif;
+
+      /* Spacing */
+      --space-xs:  8px;
+      --space-sm:  16px;
+      --space-md:  32px;
+      --space-lg:  64px;
+      --space-xl:  120px;
+
+      /* Easing */
+      --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ─── Global Resets ─────────────────────────────────────────────────── */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: auto;
+    }
+
+    body {
+      background: var(--color-sky-base);
+      color: var(--color-night);
+      font-family: var(--font-body);
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  </style>
+</head>
+<body>
+
+  <script>
+    window.addEventListener('load', () => {
+      gsap.registerPlugin(ScrollTrigger);
+      console.log('%c Yorkshire PGA — design system ready.', [
+        'background: #1B4D2E',
+        'color: #C4A35A',
+        'padding: 4px 12px',
+        'border-radius: 2px',
+        'font-family: Georgia, serif',
+        'font-size: 13px',
+      ].join(';'));
+    });
+  </script>
+
+</body>
+</html>
