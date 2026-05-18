@@ -385,6 +385,115 @@
       cursor: pointer;
       font-weight: 400;
     }
+
+    /* ─── Events Section ────────────────────────────────────────────────── */
+    #events-section {
+      min-height: 100vh;
+      background: var(--color-night);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: stretch;
+    }
+
+    .events-content {
+      width: 75%;
+      padding: var(--space-xl) 0 var(--space-xl) 120px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .events-image {
+      width: 25%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .events-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .events-image-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, var(--color-night) 0%, transparent 40%);
+      pointer-events: none;
+    }
+
+    .events-label {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--color-gold);
+      opacity: 0;
+    }
+
+    .events-heading {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 120px;
+      line-height: 0.92;
+      letter-spacing: 0.01em;
+      color: var(--color-white);
+      margin-top: 20px;
+      opacity: 0;
+    }
+
+    .events-body {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 17px;
+      line-height: 1.85;
+      color: var(--color-white);
+      opacity: 0;
+      max-width: 380px;
+      margin-top: 28px;
+    }
+
+    .events-cta {
+      margin-top: 48px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      border: 1.5px solid rgba(255, 255, 255, 0.5);
+      color: var(--color-white);
+      height: 50px;
+      padding: 0 40px;
+      border-radius: 100px;
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      opacity: 0;
+      transition: background 300ms ease, color 300ms ease, border-color 300ms ease;
+      align-self: flex-start;
+    }
+
+    .events-cta:hover {
+      background: rgba(255, 255, 255, 1);
+      color: var(--color-night);
+      border-color: rgba(255, 255, 255, 1);
+    }
+
+    .events-cta:hover .btn-arrow {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .btn-arrow {
+      opacity: 0;
+      transform: translateX(-8px);
+      transition: opacity 250ms ease, transform 250ms ease;
+      display: inline-block;
+    }
   </style>
 </head>
 <body>
@@ -466,6 +575,33 @@
     </div>
 
   </section>
+
+  <!-- Events -->
+  <section id="events-section" aria-label="Events">
+
+    <div class="events-content">
+      <p class="events-label">Upcoming Events</p>
+      <h2 class="events-heading">Events</h2>
+      <p class="events-body">From county championships to regional qualifiers — every event shaping Yorkshire's professional game this season.</p>
+      <button class="events-cta" type="button">
+        View All Events
+        <span class="btn-arrow" aria-hidden="true">→</span>
+      </button>
+    </div>
+
+    <div class="events-image">
+      <img
+        src="https://images.unsplash.com/photo-1535131749006-b7f58c99034b?w=800"
+        alt="Aerial view of a golf course"
+        loading="lazy"
+      />
+      <div class="events-image-overlay"></div>
+    </div>
+
+  </section>
+
+  <!-- Results — placeholder, content built in next prompt -->
+  <div id="results-section" style="min-height:100vh; background: var(--color-pastel); position: relative;"></div>
 
   <script>
     window.addEventListener('load', () => {
@@ -621,6 +757,91 @@
           ease: 'none',
           onComplete() { cookieNotice.style.display = 'none'; },
         });
+      });
+
+      /* ── Events: scroll-in reveal ──────────────────────────────────── */
+      const evLabel   = document.querySelector('.events-label');
+      const evHeading = document.querySelector('.events-heading');
+      const evBody    = document.querySelector('.events-body');
+      const evCta     = document.querySelector('.events-cta');
+      const evImage   = document.querySelector('.events-image');
+
+      // Image starts offset to the right
+      gsap.set(evImage, { opacity: 0, x: 60 });
+
+      ScrollTrigger.create({
+        trigger: '#events-section',
+        start: 'top 75%',
+        once: true,
+        onEnter() {
+          // Label
+          gsap.to(evLabel, {
+            opacity: 0.9,
+            y: 0,
+            duration: 0.5,
+            ease: 'cubic-bezier(0.22, 1, 0.36, 1)',
+          });
+
+          // Heading — 120ms after label
+          gsap.to(evHeading, {
+            opacity: 1,
+            y: 0,
+            duration: 0.7,
+            delay: 0.12,
+            ease: 'cubic-bezier(0.22, 1, 0.36, 1)',
+          });
+
+          // Body — 100ms after heading starts
+          gsap.to(evBody, {
+            opacity: 0.6,
+            y: 0,
+            duration: 0.5,
+            delay: 0.22,
+            ease: 'cubic-bezier(0.22, 1, 0.36, 1)',
+          });
+
+          // CTA — 150ms after body starts
+          gsap.to(evCta, {
+            opacity: 1,
+            duration: 0.4,
+            delay: 0.37,
+            ease: 'cubic-bezier(0.22, 1, 0.36, 1)',
+          });
+
+          // Image — simultaneous with label
+          gsap.to(evImage, {
+            opacity: 1,
+            x: 0,
+            duration: 0.9,
+            ease: 'cubic-bezier(0.22, 1, 0.36, 1)',
+          });
+        },
+      });
+
+      // Set initial hidden states for text elements
+      gsap.set(evLabel,   { y: 16 });
+      gsap.set(evHeading, { y: 24 });
+      gsap.set(evBody,    { y: 16 });
+
+      /* ── Events → Results: pin + horizontal slide ──────────────────── */
+      const resultsSection = document.getElementById('results-section');
+
+      // Results starts off-screen to the right
+      gsap.set(resultsSection, { x: '100vw' });
+
+      ScrollTrigger.create({
+        trigger: '#events-section',
+        start: 'bottom bottom',
+        end: '+=100%',
+        pin: true,
+        scrub: 1,
+        anticipatePin: 1,
+        onUpdate(self) {
+          // Slide Results in from right as events section is pinned
+          gsap.set(resultsSection, {
+            x: (1 - self.progress) * 100 + 'vw',
+          });
+        },
       });
     });
   </script>
