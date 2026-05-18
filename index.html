@@ -139,6 +139,252 @@
     .nav-links a:hover::after {
       width: 100%;
     }
+
+    /* ─── Hero ──────────────────────────────────────────────────────────── */
+    #hero {
+      position: relative;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Sky gradient background */
+    .sky-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: linear-gradient(
+        to bottom,
+        var(--color-sky-top) 0%,
+        var(--color-sky-mid) 45%,
+        var(--color-sky-base) 100%
+      );
+    }
+
+    /* Cloud layer */
+    .cloud-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .cloud {
+      position: absolute;
+    }
+
+    .cloud-part {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.82);
+      border-radius: 50%;
+      box-shadow: 0 4px 24px rgba(255, 255, 255, 0.5);
+    }
+
+    /* Cloud 1 */
+    .cloud-1 {
+      top: 8%;
+      left: 110%;
+      width: 420px;
+      height: 90px;
+      opacity: 0.9;
+      animation: drift-1 130s linear infinite;
+      animation-delay: 0s;
+    }
+    .cloud-1 .cloud-part:nth-child(1) { width: 180px; height: 80px; top: 10px; left: 60px; }
+    .cloud-1 .cloud-part:nth-child(2) { width: 260px; height: 65px; top: 25px; left: 0;    }
+    .cloud-1 .cloud-part:nth-child(3) { width: 140px; height: 60px; top: 15px; left: 200px;}
+
+    /* Cloud 2 */
+    .cloud-2 {
+      top: 16%;
+      left: 60%;
+      width: 340px;
+      height: 75px;
+      opacity: 0.75;
+      animation: drift-2 160s linear infinite;
+      animation-delay: -40s;
+    }
+    .cloud-2 .cloud-part:nth-child(1) { width: 160px; height: 65px; top: 10px; left: 50px; }
+    .cloud-2 .cloud-part:nth-child(2) { width: 220px; height: 55px; top: 20px; left: 0;    }
+    .cloud-2 .cloud-part:nth-child(3) { width: 120px; height: 50px; top: 8px;  left: 180px;}
+
+    /* Cloud 3 */
+    .cloud-3 {
+      top: 26%;
+      left: 85%;
+      width: 480px;
+      height: 100px;
+      opacity: 0.95;
+      animation: drift-3 110s linear infinite;
+      animation-delay: -20s;
+    }
+    .cloud-3 .cloud-part:nth-child(1) { width: 200px; height: 90px; top: 8px;  left: 80px; }
+    .cloud-3 .cloud-part:nth-child(2) { width: 300px; height: 72px; top: 28px; left: 0;    }
+    .cloud-3 .cloud-part:nth-child(3) { width: 160px; height: 68px; top: 14px; left: 240px;}
+
+    /* Cloud 4 */
+    .cloud-4 {
+      top: 12%;
+      left: 30%;
+      width: 280px;
+      height: 65px;
+      opacity: 0.7;
+      animation: drift-4 180s linear infinite;
+      animation-delay: -70s;
+    }
+    .cloud-4 .cloud-part:nth-child(1) { width: 130px; height: 58px; top: 8px;  left: 40px; }
+    .cloud-4 .cloud-part:nth-child(2) { width: 190px; height: 48px; top: 18px; left: 0;    }
+    .cloud-4 .cloud-part:nth-child(3) { width: 100px; height: 44px; top: 10px; left: 150px;}
+
+    /* Cloud 5 */
+    .cloud-5 {
+      top: 34%;
+      left: 140%;
+      width: 360px;
+      height: 80px;
+      opacity: 0.85;
+      animation: drift-5 145s linear infinite;
+      animation-delay: -55s;
+    }
+    .cloud-5 .cloud-part:nth-child(1) { width: 170px; height: 72px; top: 8px;  left: 60px; }
+    .cloud-5 .cloud-part:nth-child(2) { width: 240px; height: 60px; top: 22px; left: 0;    }
+    .cloud-5 .cloud-part:nth-child(3) { width: 130px; height: 56px; top: 12px; left: 190px;}
+
+    /* Cloud 6 */
+    .cloud-6 {
+      top: 42%;
+      left: 20%;
+      width: 240px;
+      height: 58px;
+      opacity: 0.72;
+      animation: drift-6 90s linear infinite;
+      animation-delay: -15s;
+    }
+    .cloud-6 .cloud-part:nth-child(1) { width: 110px; height: 50px; top: 8px;  left: 35px; }
+    .cloud-6 .cloud-part:nth-child(2) { width: 160px; height: 42px; top: 18px; left: 0;    }
+    .cloud-6 .cloud-part:nth-child(3) { width: 90px;  height: 38px; top: 10px; left: 120px;}
+
+    @keyframes drift-1 { from { transform: translateX(0); } to { transform: translateX(-120vw); } }
+    @keyframes drift-2 { from { transform: translateX(0); } to { transform: translateX(-120vw); } }
+    @keyframes drift-3 { from { transform: translateX(0); } to { transform: translateX(-120vw); } }
+    @keyframes drift-4 { from { transform: translateX(0); } to { transform: translateX(-120vw); } }
+    @keyframes drift-5 { from { transform: translateX(0); } to { transform: translateX(-120vw); } }
+    @keyframes drift-6 { from { transform: translateX(0); } to { transform: translateX(-120vw); } }
+
+    /* Hero content */
+    .hero-content {
+      position: absolute;
+      z-index: 10;
+      left: 10%;
+      top: 50%;
+      transform: translateY(-50%);
+      max-width: 520px;
+    }
+
+    .hero-label {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-green);
+      opacity: 0;
+    }
+
+    .hero-headline {
+      margin-top: 28px;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 88px;
+      line-height: 1.0;
+      letter-spacing: 0.02em;
+      color: var(--color-night);
+    }
+
+    .hero-line {
+      display: block;
+      opacity: 0;
+    }
+
+    .hero-body {
+      margin-top: 24px;
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 17px;
+      line-height: 1.85;
+      color: var(--color-night);
+      opacity: 0;
+      max-width: 400px;
+    }
+
+    /* Golfer image */
+    .hero-golfer {
+      position: absolute;
+      right: 5%;
+      bottom: 0;
+      z-index: 5;
+      width: 420px;
+      height: 90vh;
+      opacity: 0;
+    }
+
+    .hero-golfer img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: bottom center;
+    }
+
+    /* CTA button */
+    .hero-cta {
+      position: absolute;
+      bottom: 52px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+    }
+
+    .hero-cta button {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      background: var(--color-green);
+      color: var(--color-white);
+      width: 300px;
+      height: 50px;
+      border-radius: 100px;
+      border: none;
+      cursor: pointer;
+      opacity: 0;
+      transition: background 250ms ease, transform 250ms ease;
+    }
+
+    .hero-cta button:hover  { background: #2A6B42; transform: scale(1.02); }
+    .hero-cta button:active { transform: scale(0.98); }
+
+    /* Cookie notice */
+    .cookie-notice {
+      position: absolute;
+      bottom: 52px;
+      right: 40px;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-body);
+      font-size: 11px;
+      color: var(--color-night);
+      opacity: 0.45;
+    }
+
+    .cookie-notice a {
+      color: var(--color-night);
+      text-decoration: underline;
+      cursor: pointer;
+      font-weight: 400;
+    }
   </style>
 </head>
 <body>
@@ -154,6 +400,72 @@
       <li><a href="#">Contact Us</a></li>
     </ul>
   </nav>
+
+  <!-- Hero -->
+  <section id="hero" aria-label="Hero">
+
+    <div class="sky-bg"></div>
+
+    <div class="cloud-layer" aria-hidden="true">
+      <div class="cloud cloud-1">
+        <div class="cloud-part"></div>
+        <div class="cloud-part"></div>
+        <div class="cloud-part"></div>
+      </div>
+      <div class="cloud cloud-2">
+        <div class="cloud-part"></div>
+        <div class="cloud-part"></div>
+        <div class="cloud-part"></div>
+      </div>
+      <div class="cloud cloud-3">
+        <div class="cloud-part"></div>
+        <div class="cloud-part"></div>
+        <div class="cloud-part"></div>
+      </div>
+      <div class="cloud cloud-4">
+        <div class="cloud-part"></div>
+        <div class="cloud-part"></div>
+        <div class="cloud-part"></div>
+      </div>
+      <div class="cloud cloud-5">
+        <div class="cloud-part"></div>
+        <div class="cloud-part"></div>
+        <div class="cloud-part"></div>
+      </div>
+      <div class="cloud cloud-6">
+        <div class="cloud-part"></div>
+        <div class="cloud-part"></div>
+        <div class="cloud-part"></div>
+      </div>
+    </div>
+
+    <div class="hero-content">
+      <p class="hero-label">Est. Yorkshire · England</p>
+      <h1 class="hero-headline">
+        <span class="hero-line">Where Yorkshire's</span>
+        <span class="hero-line">Finest Play</span>
+      </h1>
+      <p class="hero-body">The home of professional golf in Yorkshire. Rankings, events, and the stories behind the region's best players.</p>
+    </div>
+
+    <div class="hero-golfer">
+      <img
+        src="https://images.unsplash.com/photo-1587174486073-ae5e5cff23aa?w=800"
+        alt="Golfer mid-swing"
+        loading="eager"
+      />
+    </div>
+
+    <div class="hero-cta">
+      <button type="button">Join the Inner Circle — Get Updates</button>
+    </div>
+
+    <div class="cookie-notice" id="cookie-notice">
+      <span>We use cookies to improve your experience.</span>
+      <a id="cookie-accept">Accept</a>
+    </div>
+
+  </section>
 
   <script>
     window.addEventListener('load', () => {
@@ -197,6 +509,119 @@
           stagger: 0.08,
         });
       }, 300);
+
+      /* ── Hero: set initial states ───────────────────────────────────── */
+      const heroLabel  = document.querySelector('.hero-label');
+      const heroLines  = document.querySelectorAll('.hero-line');
+      const heroBody   = document.querySelector('.hero-body');
+      const ctaBtn     = document.querySelector('.hero-cta button');
+      const golfer     = document.querySelector('.hero-golfer');
+
+      gsap.set(heroLabel,          { opacity: 0, y: 20 });
+      gsap.set([...heroLines],     { opacity: 0, y: 28 });
+      gsap.set(heroBody,           { opacity: 0, y: 16 });
+      gsap.set(ctaBtn,             { opacity: 0 });
+      gsap.set(golfer,             { opacity: 0, scale: 1.04, transformOrigin: 'bottom center' });
+
+      /* ── Hero: entrance sequence (fires after nav at ~1000ms total) ── */
+      const HERO_BASE = 1.0; // seconds — nav completes at ~0.9s, add buffer
+
+      gsap.to(heroLabel, {
+        opacity: 0.85,
+        y: 0,
+        duration: 0.6,
+        delay: HERO_BASE,
+        ease: 'cubic-bezier(0.22, 1, 0.36, 1)',
+      });
+
+      gsap.to(heroLines[0], {
+        opacity: 1,
+        y: 0,
+        duration: 0.7,
+        delay: HERO_BASE + 0.18,
+        ease: 'cubic-bezier(0.22, 1, 0.36, 1)',
+      });
+
+      gsap.to(heroLines[1], {
+        opacity: 1,
+        y: 0,
+        duration: 0.7,
+        delay: HERO_BASE + 0.32,
+        ease: 'cubic-bezier(0.22, 1, 0.36, 1)',
+      });
+
+      gsap.to(heroBody, {
+        opacity: 0.65,
+        y: 0,
+        duration: 0.5,
+        delay: HERO_BASE + 0.46,
+        ease: 'cubic-bezier(0.22, 1, 0.36, 1)',
+      });
+
+      gsap.to(ctaBtn, {
+        opacity: 1,
+        duration: 0.4,
+        delay: HERO_BASE + 0.60,
+        ease: 'cubic-bezier(0.22, 1, 0.36, 1)',
+      });
+
+      /* ── Golfer: entrance + idle breath ────────────────────────────── */
+      gsap.to(golfer, {
+        opacity: 1,
+        scale: 1,
+        duration: 1.2,
+        delay: HERO_BASE,
+        ease: 'cubic-bezier(0.22, 1, 0.36, 1)',
+        transformOrigin: 'bottom center',
+        onComplete() {
+          gsap.to(golfer, {
+            scale: 1.004,
+            duration: 4,
+            ease: 'sine.inOut',
+            repeat: -1,
+            yoyo: true,
+            transformOrigin: 'bottom center',
+          });
+        },
+      });
+
+      /* ── Hero parallax via ScrollTrigger ───────────────────────────── */
+      const heroContent = document.querySelector('.hero-content');
+
+      gsap.to(heroContent, {
+        y: -120,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '#hero',
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true,
+        },
+      });
+
+      gsap.to(golfer, {
+        y: -60,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '#hero',
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true,
+        },
+      });
+
+      /* ── Cookie notice ─────────────────────────────────────────────── */
+      const cookieNotice = document.getElementById('cookie-notice');
+      const cookieAccept = document.getElementById('cookie-accept');
+
+      cookieAccept.addEventListener('click', () => {
+        gsap.to(cookieNotice, {
+          opacity: 0,
+          duration: 0.3,
+          ease: 'none',
+          onComplete() { cookieNotice.style.display = 'none'; },
+        });
+      });
     });
   </script>
 
